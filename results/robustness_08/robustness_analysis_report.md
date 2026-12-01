@@ -38,9 +38,28 @@ Each row compares the same image under clean and perturbed inputs. `To abstain` 
 
 Every perturbation reduced mean answerability probability and produced more clean-answered → perturbed-abstained transitions than reverse transitions. Among examples answered in both conditions, mean score changes were near zero. This is consistent with the aggregate coverage drop being driven mainly by the answerability gate. Rotation also produced notable reverse transitions, so individual responses were not uniformly affected in one direction.
 
+## Answerability calibration under perturbations
+
+Calibration is evaluated on all 4,319 examples using the answerability probability and the dataset's answerable label, before the fixed threshold decides whether to abstain. Brier score and log loss are proper scoring rules (lower is better). ECE is the weighted absolute gap between mean probability and observed answerable rate in ten equal-width bins; it depends on binning and is reported alongside the proper scores.
+
+| Model | Condition | Brier score | Log loss | ECE (10 bins) |
+|---|---|---:|---:|---:|
+| Frozen | Clean | 0.1326 | 0.4090 | 0.0354 |
+| Frozen | Blur, radius 2 | 0.1359 | 0.4178 | 0.0216 |
+| Frozen | Brightness ×0.6 | 0.1342 | 0.4131 | 0.0175 |
+| Frozen | Rotation 10° | 0.1339 | 0.4114 | 0.0204 |
+| LoRA | Clean | 0.1248 | 0.3941 | 0.0557 |
+| LoRA | Blur, radius 2 | 0.1375 | 0.4322 | 0.0827 |
+| LoRA | Brightness ×0.6 | 0.1325 | 0.4168 | 0.0811 |
+| LoRA | Rotation 10° | 0.1319 | 0.4138 | 0.0726 |
+
+All three perturbations modestly worsened Frozen CLIP's Brier score and log loss, even as its binned ECE decreased. For LoRA, all three metrics worsened under every perturbation. The Frozen ECE pattern is a reminder that a lower ECE alone does not establish better calibration; the bin gaps, proper scores, and reliability plot should be read together. These are descriptive validation-set comparisons, not a basis for changing thresholds.
+
+The [answerability reliability diagram](outputs/calibration/answerability_calibration_plot.svg) shows the observed answerable fraction against mean predicted probability in each bin. Its diagonal marks perfect calibration; points below it indicate overconfidence, and points above it indicate underconfidence in that bin.
+
 ## Paired case review
 
-The following six cases are illustrative: one median probability-drop transition for each model and perturbation, selected among examples answered on clean input and abstained on perturbed input. They are not a random sample and cannot estimate how common each behavior is. Each candidate answer remained unchanged across the pair; the answerability probability crossed the fixed threshold.
+The following six cases are illustrative: one middle-ranked observed probability-drop transition for each model and perturbation, selected among examples answered on clean input and abstained on perturbed input (using the upper-middle observation when a group has an even number of transitions). They are not a random sample and cannot estimate how common each behavior is. Each selected candidate answer remained unchanged across the pair; the answerability probability crossed the fixed threshold.
 
 | Model / condition | Image | Question | Candidate answer | Answerability probability, clean → perturbed (threshold) | Unanswerable references |
 |---|---|---|---|---:|---:|
@@ -57,8 +76,12 @@ In the dimmed bottle and rotated medicine examples, the clean candidate appears 
 
 - This is one descriptive evaluation of the official validation split; no confidence intervals or significance tests were computed.
 - The risk–coverage analysis is answered-only because the saved score for an abstained row evaluates `unanswerable`, not the hidden candidate.
-- The six paired cases were deliberately selected as typical median probability-drop transitions, not randomly sampled.
+- The six paired cases were deliberately selected as middle-ranked probability-drop transitions, not randomly sampled.
 - Reference answers can disagree; the unanswerable-reference count is descriptive and is not a replacement for the project's ground-truth answerability label.
 - The simplified project VQA-style score is not claimed to be the official VizWiz score.
 
-The six paired cases are included in the repository as [`paired_abstention_examples.csv`](paired_abstention_examples.csv), with reference answers, thresholds, predictions, and selection notes. The per-condition risk–coverage summary, curve, plot, and paired-transition outputs remain in the McMaster Drive folder [`risk_coverage_answered_only`](https://drive.google.com/drive/folders/1kXx8SgznS9kynyhIk-T1mxlfDNGS5Mub). The CSV contains the emitted predictions at the fixed threshold; it does not treat the saved score for an abstained row as a score for its hidden candidate.
+## Conclusion and next analysis
+
+The repeated pattern is lower coverage under every tested perturbation, while the paired VQA-style score change among examples answered in both conditions remains near zero. Calibration scores add a model-specific result: LoRA's answerability probabilities worsen on all three metrics under each corruption, while Frozen CLIP's Brier and log-loss scores worsen modestly and its binned ECE moves in the opposite direction. This supports further calibration analysis but does not justify changing thresholds from these validation results. A next step is to inspect reliability curves and, if needed, evaluate calibration methods on a separate development split before measuring them once on the held-out test set.
+
+The six paired cases are included in [`paired_abstention_examples.csv`](paired_abstention_examples.csv), with reference answers, thresholds, predictions, and selection notes. Saved outputs are available as [per-image predictions](outputs/per_image_predictions.csv), [condition summary](outputs/condition_summary.csv), [risk–coverage summary](outputs/risk_coverage/summary.csv), [risk–coverage curve](outputs/risk_coverage/curve.csv), [paired transitions](outputs/risk_coverage/paired_transitions.csv), [full paired-example rows](outputs/risk_coverage/paired_examples_full.csv), [compact paired examples](outputs/risk_coverage/paired_examples_compact.csv), [risk–coverage plot](outputs/risk_coverage/risk_coverage_plot.svg), [calibration summary](outputs/calibration/summary.csv), [calibration bins](outputs/calibration/bins.csv), [answerability reliability plot](outputs/calibration/answerability_calibration_plot.svg), and [run protocol](outputs/protocol.json). See the [package README](README.md) for the artifact map and reproduction steps. The risk–coverage analysis is answered-only: it does not treat the saved score for an abstained row as a score for its hidden candidate.

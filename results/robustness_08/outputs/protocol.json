@@ -1,0 +1,12 @@
+{
+  "split": "official VizWiz val.json (4,319 examples; held-out test in Notebook 07)",
+  "thresholds": "fixed from each run threshold.json; not retuned",
+  "conditions": {
+    "clean": "no image change",
+    "blur_r2": "Gaussian blur radius 2.0 pixels",
+    "brightness_0.6": "brightness multiplier 0.6",
+    "rotation_10deg": "10 degree rotation, fixed-size canvas, gray fill"
+  },
+  "seed": 740,
+  "note": "Supplemental descriptive evaluation; no training or checkpoint selection."
+}
