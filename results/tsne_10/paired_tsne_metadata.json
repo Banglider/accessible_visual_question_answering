@@ -1,0 +1,18 @@
+{
+  "seed": 740,
+  "split": "official VizWiz val, used descriptively only",
+  "sample_size": 500,
+  "answerability_counts": {
+    "unanswerable": 250,
+    "answerable": 250
+  },
+  "feature": "L2-normalized Notebook 07 fused image/text CLIP representation [image, text, image*text, abs(image-text)]",
+  "distance": "cosine",
+  "perplexity": 30.0,
+  "iterations": 1500,
+  "checkpoint_paths": {
+    "frozen": "/content/gdrive/MyDrive/VQA-Project/results/clip_multitask_lora_v2/frozen/full/best_trainable.pt",
+    "lora": "/content/gdrive/MyDrive/VQA-Project/results/clip_multitask_lora_v2/lora/full/best_trainable.pt"
+  },
+  "warning": "Do not use held-out labels or this visualization to select checkpoints, thresholds, or other model settings."
+}
