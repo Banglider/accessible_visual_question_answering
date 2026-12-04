@@ -8,7 +8,7 @@ The answerability gate decides whether the system emits the answer head's candid
 
 ## Aggregate results
 
-Coverage is the fraction of all 4,319 images answered at the fixed development-selected threshold. Selective risk is one minus the mean project VQA-style score among answered examples. Risk at 50% coverage is computed from the highest answerability probabilities among examples answered at the fixed threshold. The VQA-style metric is the project's simplified implementation and has not been independently verified against the official VizWiz evaluator.
+Coverage is the fraction of all 4,319 images answered at the fixed development-selected threshold. Selective risk is one minus the mean project VQA-style score among answered examples. Risk at 50% coverage is computed from the highest answerability probabilities among examples answered at the fixed threshold. The released API scorer was cross-checked on all eight Frozen/LoRA condition sets (clean, blur, brightness, and rotation), as well as the archived baselines and original Notebook 07 runs. Notebook 05 matched the official scorer on every example. The emitted-answer scores under perturbation can rise because abstention itself can earn reference agreement; read them alongside the lower coverage and calibration results.
 
 | Model | Condition | Fixed coverage | Selective risk at fixed coverage | Selective risk at 50% coverage |
 |---|---|---:|---:|---:|
@@ -78,7 +78,7 @@ In the dimmed bottle and rotated medicine examples, the clean candidate appears 
 - The risk–coverage analysis is answered-only because the saved score for an abstained row evaluates `unanswerable`, not the hidden candidate.
 - The six paired cases were deliberately selected as middle-ranked probability-drop transitions, not randomly sampled.
 - Reference answers can disagree; the unanswerable-reference count is descriptive and is not a replacement for the project's ground-truth answerability label.
-- The simplified project VQA-style score is not claimed to be the official VizWiz score.
+- Emitted-answer VQA-style scores in every model/condition set were cross-checked against the released VizWiz answer scorer and matched per example. This validates answer scoring; it does not make the validation split a leaderboard test or make these descriptive analyses statistically conclusive.
 
 ## Conclusion and next analysis
 

@@ -2,7 +2,7 @@
 
 **McMaster University | SEP 740 — Deep Learning | Fall 2026**  
 **Project P5: Accessible Visual Question Answering**  
-Project status: December 1, 2026
+Project status: December 4, 2026
 
 ## Overview
 
@@ -19,6 +19,8 @@ We start with text-only and pretrained BLIP baselines, then implement supervised
 - [Dataset and preprocessing](#dataset-and-preprocessing)
 - [Model architecture and evaluation](#model-architecture-and-evaluation)
 - [Setup and run order](#setup-and-run-order)
+- [Reproducibility guide](REPRODUCIBILITY_GUIDE.md)
+- [Model card](MODEL_CARD.md)
 - [Notebook-by-notebook walkthrough](#notebook-by-notebook-walkthrough)
 - [Project requirements and remaining work](#project-requirements-and-remaining-work)
 - [Limitations](#limitations)
@@ -30,9 +32,9 @@ We start with text-only and pretrained BLIP baselines, then implement supervised
 - CLIP + LoRA improved answerability average precision from **0.9372 to 0.9471** and answerable-only VQA-style score from **26.28% to 27.85%**, but did not improve overall VQA-style score (39.12% versus 39.83%).
 - Increasing vocabulary size from 500 to 5000 increased answerable validation target coverage from **45.98% to 63.22%**, but exact accuracy improved only from **18.20% to 19.84%** in the separate frozen-feature experiment.
 - Larger vocabularies introduce many rare classes. Better coverage does not automatically translate into better answer prediction.
-- The core model comparison is complete. Official local scoring verification remains a priority; the new multitask vocabulary experiment is prepared but has not yet been run.
+- The core model comparison, saved-run diagnostics, multitask vocabulary experiment, robustness/calibration analysis, paired t-SNE analysis, saved-run audit, and systematic failure-case review are complete. The released answer scorer matches Notebook 05 on every example across 14 saved prediction sets, including all eight Frozen/LoRA robustness conditions and the original three Notebook 07 prediction files. Their saved answerability metrics and threshold decisions also reproduce.
 
-All reported VQA-style numbers below are from project records, not verified official VizWiz benchmark scores.
+VQA-style scores are not leaderboard submissions. The released answer scorer has been checked on archived baselines, all eight Frozen/LoRA robustness conditions, and all three original Notebook 07 prediction files from Drive. The original files reproduce the logged 19.66%, 39.83%, and 39.12% answer scores, with zero per-example differences from Notebook 05. These files remain in McMaster Drive rather than the repository.
 
 ## Dataset and preprocessing
 
@@ -97,7 +99,19 @@ LoRA adds trainable low-rank matrices to query and value attention projections i
 
 The project's VQA-style scorer holds out each annotator in turn, counts matches among the other nine references, caps the count divided by three at one, and averages the ten credits. The earlier implementation uses lowercase and whitespace normalization. Notebook 05 implements additional VQA-compatible normalization (punctuation, articles, number words and contractions).
 
-**Official scoring status:** the independent scorer has not yet been cross-checked against the official local VizWiz evaluation code. The official evaluator is a local scoring tool, not a hosted model inference service. Existing saved predictions can be converted and rescored without retraining, provided IDs and required probabilities are available. All models should be compared under the same verified scoring implementation.
+**Official scoring status:** `notebooks/11_official_vizwiz_scoring_crosscheck.py` loads the reviewed `VQAEval` class from the released API source and checks saved predictions against the official answer formula. It requires exact one-to-one image-ID alignment. Notebook 05's VQA-compatible score matched the released API's score for every example in all 14 checked prediction sets, including all eight Frozen/LoRA robustness conditions and the original three Notebook 07 runs. The scores are recorded in `results/official_style_evaluation/scorer_crosscheck_summary.csv`. Perturbed overall answer scores are higher than clean scores, but coverage drops because the fixed gate abstains more, and abstention can itself receive reference agreement. Do not interpret the score rise as improved image understanding. The original Notebook 07 full-run files were found in the McMaster Drive and rescored. Their official answer scores match Notebook 05 per example, including the frozen run at 39.82635% (39.83% rounded). The robustness archive's clean frozen score is 39.81940% because it contains a separate inference pass. The three original runs' answerability AP, F1, coverage, and thresholds also reproduce; see `notebook07_metric_reconciliation.csv`. This check covers answer agreement, not answerability AP.
+
+### Supplementary analyses
+
+Robustness and calibration use the same 4,319 official validation examples, with the original development-selected thresholds held fixed. They are descriptive analyses; no threshold or checkpoint was selected from these results. The risk–coverage plot is limited to examples answered at the fixed threshold, and the paired t-SNE view is qualitative rather than a performance measure.
+
+![Answered-only risk–coverage under clean and perturbed images](results/robustness_08/outputs/risk_coverage/risk_coverage_plot.svg)
+
+![Answerability reliability under clean and perturbed images](results/robustness_08/outputs/calibration/answerability_calibration_plot.svg)
+
+![Paired frozen and LoRA fused representations in one t-SNE projection](results/tsne_10/paired_representation_tsne.svg)
+
+The [systematic failure-case review](results/failure_analysis/failure_case_review.md) documents false acceptance, false abstention, answer errors, and six visually reviewed clean/corrupted pairs.
 
 ## Setup and run order
 
@@ -133,23 +147,27 @@ VQA-Project/
 └── README.md
 ```
 
-This is a recommended layout based on notebook paths, not a verified listing of the current GitHub repository. Adapt filenames to the actual repository; the two notebooks numbered 08 are different analyses.
+This is the Drive layout expected by the notebooks. The dataset, images, and trained checkpoints stay in the McMaster Drive and are not part of the repository checkout.
 
 | Notebook | Purpose | Status in available records |
 | --- | --- | --- |
-| 01 | Initial data exploration | Original file not available for audit |
+| 01 | Initial data exploration | Notebook is present; its early executed outputs were not independently re-audited in this update |
 | 01b | Frozen-feature vocabulary screening | Completed, saved outputs inspected |
 | 02 | TF-IDF question-only baseline | Prior results recorded |
 | 03 | Pretrained BLIP baseline | Prior results recorded |
 | 04 | Paired baseline comparison | Code available; full output not retrieved |
-| 05 | Scoring verification | Official cross-check pending |
+| 05 | Baseline scoring verification | Cross-checked against released API; see 11 for reproducible comparison |
 | 06 | CLIP multitask design and smoke test | Successful smoke test reported by 07 |
 | 07 | Full controlled CLIP comparison | Completed, results report available |
 | 08 (diagnostics) | Learning and error analysis | Completed, results report available |
-| 08 (top-K) | Fit/development vocabulary coverage | Code available; outputs not retrieved |
-| 09 | Multitask vocabulary tuning | Prepared; not run |
+| 08 (top-K) | Fit/development vocabulary coverage | Referenced in earlier notes, but no matching notebook or outputs are present in this checkout |
+| 09 | Multitask vocabulary tuning | Completed on fit/development; K=500 retained |
+| 10 (gradient stability) | FP16 versus FP32 diagnostic | Completed on a small subset; not a full-run stability proof |
+| 10 (t-SNE) | Paired representation visualization | Completed; descriptive only |
+| 11 | Official scoring cross-check | Completed for 14 prediction sets, including all eight robustness conditions and all three original Notebook 07 runs |
+| 12 | Saved-run reproducibility audit | Completed in McMaster Colab; [manifest snapshot](results/reproducibility_manifest.json) is preserved locally; [script](notebooks/12_reproducibility_audit.py) can rerun and add source annotation hashes |
 
-For a fresh reproduction, run 01, 02, 03, 04, 05, 06 (smoke), 07 and then the diagnostics. Notebook 01b is an independent exploratory branch, not a required dependency for training. Run the top-K analysis and 09 as follow-up experiments. For the current team handoff, reuse saved results rather than retraining completed models unnecessarily.
+For a fresh reproduction, follow [REPRODUCIBILITY_GUIDE.md](REPRODUCIBILITY_GUIDE.md): first run the Notebook 12 audit script against the saved Drive artifacts, then train Notebook 07 only when those artifacts are unavailable or a deliberate rerun is intended. The Dec 3 saved-run audit has already run; the local manifest is its snapshot. The current script is a reproducible implementation that additionally hashes source annotations, but it has not yet been rerun from this checkout. Run Notebook 11 on the original full-run predictions for final score verification. Notebook 01b is an independent exploratory branch and uses the validation split descriptively; do not use it as a new selection set. Notebook 09 is completed and its K=500 decision is recorded.
 
 ## Notebook-by-notebook walkthrough
 
@@ -260,7 +278,7 @@ Earlier recorded scores: 19.94% overall, 25.62% answerable-only, 7.91% unanswera
 
 **Outputs:** `results/official_style_evaluation/three_model_vqa_compatible_summary.csv` and `per_example_vqa_compatible_scores.csv`.
 
-**Status:** the official cross-check and verified score table are not established in the available records. Extend this work to the saved Notebook 07 predictions before final reporting. No new training is needed just to change the evaluator.
+**Status:** the released API answer scorer has been cross-checked on 14 prediction sets, including all eight Frozen/LoRA robustness conditions and the original three Notebook 07 runs. See `results/official_style_evaluation/scorer_crosscheck_report.md` and `scorer_crosscheck_summary.csv`. The original runs also reproduce the recorded answerability metrics and threshold decisions; no retraining is needed for this verification.
 
 ### 06 — CLIP multitask design and LoRA smoke test
 
@@ -364,7 +382,7 @@ The notebook does not load or evaluate official validation. Development scores a
 
 **Expected outputs:** `results/multitask_vocabulary_experiments/` — `coverage.csv`, `frozen_comparison.csv`, per-run histories and development predictions, separate checkpoints and optional `lora_comparison.csv`. Completed runs are designed to be skipped on restart. Earlier 07 results are preserved.
 
-**Status:** prepared, not yet executed in the available records. No winning K or new model performance is claimed.
+**Status:** completed. K=500 achieved the highest overall development score among the tested full multitask configurations and remains selected for the current architecture. These are development results, not official validation scores.
 
 An earlier draft, `09_blip_lora_multitask_vqa.ipynb`, explores generative BLIP with LoRA and an answerability head. It is a separate optional research direction, not a required part of the current project. No completed results were retrieved. If kept in the repository, give it a distinct number or archive it after team agreement.
 
@@ -381,23 +399,24 @@ The course handout (pages 2, 7 and 10) requires a downloaded model trained local
 | Modeling choice comparison | Frozen vs. LoRA (07); optional K tuning (09) |
 | Training curves, gradients and weight updates | 07/08; document nonfinite gradient caveat |
 | Vocabulary coverage and unseen-answer evaluation | 01b/07; 09 optional confirmation |
-| Official local VQA score | **Pending verification** |
+| Official answer scorer | Cross-checked against the released API on 14 prediction sets, including all eight Frozen/LoRA robustness conditions and all three original Notebook 07 files; not a leaderboard submission |
 | Answerability AP, fraction answered, error among answered | Recorded in 07/08 |
-| Difficult input conditions and failures | Existing diagnostics; finalize annotated representative examples |
+| Difficult input conditions and failures | Completed: systematic failure counts, annotated clean examples, and six paired clean/corrupted cases in `results/failure_analysis/` |
 | Hardware, training/inference runtime and memory | Existing partial measurements; audit and complete missing resource evidence |
-| Reproducible setup, sources, splits and saved results | Finalize repository instructions and actual environment versions |
+| Reproducible setup, sources, splits and saved results | Guide and audit snapshot are present; exact rerun remains limited by Drive-only data/checkpoints, an unpinned training environment, and incomplete original runtime records |
 | Member contributions and AI assistance | Complete before submission |
 
 ### Finalization checklist
 
-- [ ] Run the official local VizWiz evaluator on saved full-model predictions; verify ID alignment and report official scores and answerability AP consistently.
-- [ ] Check early baseline results against saved predictions and use the same verified evaluator for final comparisons.
-- [ ] Document that official validation was inspected during vocabulary screening; avoid claiming an independent new test result after tuning.
-- [ ] If time permits, run Notebook 09 on fit/development and document its results separately.
+- [x] Rescore all three original Notebook 07 prediction files from Drive; they reproduce the recorded VQA scores and answerability metrics. The robustness archive is a separate inference pass.
+- [x] Check archived TF-IDF, BLIP, all eight Frozen/LoRA robustness conditions, and original Notebook 07 predictions against the released answer scorer with exact image-ID alignment.
+- [x] Document in this README that official validation was inspected during vocabulary screening; carry that caveat into the final report.
+- [x] Run Notebook 09 on fit/development and document its K=500 selection result separately.
 - [ ] Verify final loss curves, gradient/weight-update evidence, checkpoints, hardware, runtime and memory measurements.
-- [ ] Include actual examples of correct answers, wrong answers, false acceptance and false abstention; analyze a difficult input condition such as blur, darkness or text-heavy images using real examples.
-- [ ] Record split IDs or a reproducible split rule, package versions, download steps and saved prediction locations.
-- [ ] Complete the final report (maximum 8 pages including references/disclosures/contributions), code package and 12-minute presentation in accordance with the handout.
+- [x] Include actual examples of correct answers, wrong answers, false acceptance and false abstention; analyze blur, brightness and rotation using real paired examples.
+- [x] Complete the saved-run audit in Colab and preserve its manifest. The downloaded manifest records split IDs, counts, audit environment, and hashes for all expected run files; it does not contain source annotation hashes.
+- [ ] Optionally rerun the current Notebook 12 script in Colab to save source annotation hashes and compare its richer manifest with the downloaded audit snapshot.
+- [x] Complete the repository code and artifact review; keep the course report and presentation as separate submission materials.
 - [ ] Add actual member contributions and disclose AI assistance accurately in each submission.
 
 A further model family is **not required** by the handout. The existing controlled comparison and LoRA experiment already address the core modeling requirements. Prioritize verified evaluation and a clear explanation of the existing results over adding an untested model.
@@ -406,10 +425,10 @@ A further model family is **not required** by the handout. The existing controll
 
 - Fixed-vocabulary classification cannot emit arbitrary OOV answers. Larger vocabularies introduce sparse classes.
 - The 01b experiment is answer-only and single-seed; its results cannot directly establish the optimal K for multitask CLIP.
-- The official local evaluator cross-check remains pending. Do not describe preliminary VQA-style scores as official benchmark results.
+- The official answer scorer cross-check is complete for the archived baselines, all Frozen/LoRA robustness conditions, and the original Notebook 07 held-out files. Keep the original full-run results distinct from the later robustness inference pass.
 - Official validation was inspected during vocabulary screening. Report any resulting selection exposure.
 - Nonfinite gradient summaries and anomalous runtime measurements require careful interpretation.
-- The original 01 notebook, some early executed outputs, the executed top-K 08 output and the current GitHub tree were not available during documentation. Early numbers are quoted project records, not independently reproduced measurements. Notebook 07/08 figures are based on existing reports of completed runs; 01b numbers come from saved outputs. No new model training was performed while preparing this README.
+- Some early executed outputs and the fit/development top-K analysis are not present in this checkout. The full Notebook 07 checkpoints and prediction CSVs remain in Drive. The original frozen score (39.82635%) and robustness-pass score (39.81940%) differ slightly because they are distinct saved prediction files; the original file reproduces the Notebook 07 report.
 
 ## References and contributions
 

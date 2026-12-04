@@ -1,0 +1,4 @@
+variant,drive_prediction_path,examples,official_vqa_percent,answerability_ap,answerability_f1,fraction_answered,threshold,threshold_decision_mismatches
+question_only_neural,results/clip_multitask_lora_v2/question_only/full/test_predictions.csv,4319,19.661958786756195,0.8410797644069061,0.8217495506291193,0.8664042602454272,0.57,0
+frozen_clip,results/clip_multitask_lora_v2/frozen/full/test_predictions.csv,4319,39.82634869182681,0.9371936237070937,0.8645867905741785,0.7159064598286641,0.56,0
+lora_clip,results/clip_multitask_lora_v2/lora/full/test_predictions.csv,4319,39.1178513544802,0.9471358919535529,0.8763432237369687,0.7642972910395925,0.24,0

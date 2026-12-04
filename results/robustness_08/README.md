@@ -49,7 +49,7 @@ The dataset, images, and trained checkpoints remain in McMaster Drive and are no
 ## Definitions and caveats
 
 - Coverage is the fraction of all 4,319 validation images answered at the fixed development-selected threshold.
-- Selective risk is one minus the mean project VQA-style score among answered examples. The score is a simplified implementation and has not been independently verified against the official evaluator.
+- Selective risk is one minus the mean project VQA-style score among answered examples. The released API scorer was cross-checked on all four conditions for Frozen and LoRA, as well as the original Notebook 07 runs. Notebook 05 matched the API per example. Overall emitted-answer scores can rise under perturbation because abstention can earn reference agreement; interpret these scores together with coverage and calibration.
 - Risk–coverage curves rank only examples answered at the saved threshold. They stop at that condition's original coverage; saved scores for abstained predictions evaluate the emitted `unanswerable` answer and cannot score the hidden candidate at another threshold.
 - Paired transitions compare each image's clean and perturbed predictions. The VQA-score delta is computed only where both conditions answer.
 - Each paired case is the upper-middle observed probability-drop transition among clean-answered → perturbed-abstained examples for that model and corruption. The six cases are illustrative, not a random sample or a prevalence estimate.

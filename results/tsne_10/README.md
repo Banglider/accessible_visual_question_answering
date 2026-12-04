@@ -28,8 +28,8 @@ labels were used only to color this descriptive sample.
 
 ## Files
 
-- `paired_representation_tsne.png`: convenient preview for reports and slides.
-- `paired_representation_tsne.svg`: scalable vector version of the figure.
+- `paired_representation_tsne.svg`: current scalable vector figure; its legend labels are clarified as ground-truth answerability labels.
+- `paired_representation_tsne.png`: earlier preview export with the prior legend wording; use the SVG for reports and slides until the PNG can be regenerated.
 - `paired_tsne_coordinates.csv`: 500 paired examples with their labels and
   coordinates in the shared projection.
 - `paired_tsne_metadata.json`: sample, t-SNE settings, and checkpoint paths.

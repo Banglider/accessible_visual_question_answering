@@ -1,0 +1,14 @@
+{
+  "source_url": "https://vizwiz.cs.colorado.edu/VizWiz_final/vqa_data/API.zip",
+  "archive_last_modified": "Thu, 16 Mar 2023 16:30:18 GMT",
+  "archive_size_bytes": 185601325,
+  "source_member": "PythonEvaluationTools/vqaEvaluation/vqaEval.py",
+  "source_member_uncompressed_bytes": 11856,
+  "validation_annotations": "VizWiz val.json from the official Annotations.zip archive",
+  "examples": 4319,
+  "source_handling": "Only the VQAEval class source was reviewed and used for answer normalization and scoring; the full API archive was not added to the repository.",
+  "source_member_sha256": "d26ef7ac2db06351444c3531f8d95fd9c454423fbcb9fd5dd984f12281146694",
+  "source_member_sha256_verified": true,
+  "crosschecked_prediction_sets": 14,
+  "crosschecked_rows_per_set": 4319
+}

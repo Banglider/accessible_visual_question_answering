@@ -5064,7 +5064,7 @@ z
      </g>
     </g>
     <g id="text_18">
-     <!-- Unanswerable reference label · frozen -->
+     <!-- Unanswerable label · frozen -->
      <g transform="translate(392.761687 37.256719) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-55" d="M 556 4666
@@ -5150,7 +5150,7 @@ z
      </g>
     </g>
     <g id="text_19">
-     <!-- Unanswerable reference label · LoRA -->
+     <!-- Unanswerable label · LoRA -->
      <g transform="translate(392.761687 50.467031) scale(0.09 -0.09)">
       <use xlink:href="#DejaVuSans-55"/>
       <use xlink:href="#DejaVuSans-6e" transform="translate(73.193359 0)"/>
@@ -5195,7 +5195,7 @@ z
      </g>
     </g>
     <g id="text_20">
-     <!-- Answerable reference label · frozen -->
+     <!-- Answerable label · frozen -->
      <g transform="translate(607.197937 37.256719) scale(0.09 -0.09)">
       <use xlink:href="#DejaVuSans-41"/>
       <use xlink:href="#DejaVuSans-6e" transform="translate(68.408203 0)"/>
@@ -5240,7 +5240,7 @@ z
      </g>
     </g>
     <g id="text_21">
-     <!-- Answerable reference label · LoRA -->
+     <!-- Answerable label · LoRA -->
      <g transform="translate(607.197937 50.467031) scale(0.09 -0.09)">
       <use xlink:href="#DejaVuSans-41"/>
       <use xlink:href="#DejaVuSans-6e" transform="translate(68.408203 0)"/>
@@ -5277,6 +5277,16 @@ z
       <use xlink:href="#DejaVuSans-41" transform="translate(1641.166016 0)"/>
      </g>
     </g>
+   <g id="legend_label_overlay" pointer-events="none">
+    <rect x="390" y="28" width="190" height="11.5" fill="#ffffff"/>
+    <rect x="390" y="41.2" width="190" height="11.5" fill="#ffffff"/>
+    <rect x="604.5" y="28" width="162" height="11.5" fill="#ffffff"/>
+    <rect x="604.5" y="41.2" width="162" height="11.5" fill="#ffffff"/>
+    <text x="392.8" y="37.26" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#262626">Unanswerable label · frozen</text>
+    <text x="392.8" y="50.47" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#262626">Unanswerable label · LoRA</text>
+    <text x="607.2" y="37.26" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#262626">Answerable label · frozen</text>
+    <text x="607.2" y="50.47" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#262626">Answerable label · LoRA</text>
+   </g>
    </g>
   </g>
  </g>

@@ -246,7 +246,7 @@ def save_joint_tsne(
             color='#9aa0a6', alpha=0.16, linewidth=0.55, zorder=1,
         )
     labels = examples.answerable.to_numpy()
-    for label, class_name in ((0, 'Unanswerable reference label'), (1, 'Answerable reference label')):
+    for label, class_name in ((0, 'Unanswerable label'), (1, 'Answerable label')):
         mask = labels == label
         ax.scatter(frozen_xy[mask, 0], frozen_xy[mask, 1], s=27,
                    marker='o', c=colors[label], alpha=0.72,

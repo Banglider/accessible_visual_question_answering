@@ -1,0 +1,15 @@
+model,examples,official_vqa_percent,official_api_rounded_percent,notebook05_vqa_compatible_percent,notebook05_vs_official_example_mismatches,simple_lowercase_whitespace_percent,official_source_member
+question_only_tfidf,4319,52.553831905533684,52.55,52.553831905533684,0,52.553831905533684,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+blip,4319,19.983792544570502,19.98,19.983792544570502,0,19.939800879833296,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+frozen_clip_clean,4319,39.819402639499884,39.82,39.819402639499884,0,39.819402639499884,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+lora_clip_clean,4319,39.1178513544802,39.12,39.1178513544802,0,39.1178513544802,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+question_only_neural_notebook07,4319,19.661958786756195,19.66,19.661958786756195,0,19.661958786756195,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+frozen_clip_notebook07,4319,39.82634869182681,39.83,39.82634869182681,0,39.82634869182681,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+lora_clip_notebook07,4319,39.1178513544802,39.12,39.1178513544802,0,39.1178513544802,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+frozen_clip_blur_r2,4319,42.1949525353091,42.19,42.1949525353091,0,42.1949525353091,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+frozen_clip_brightness_0.6,4319,42.208844639962955,42.21,42.208844639962955,0,42.208844639962955,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+frozen_clip_rotation_10deg,4319,41.93794859921278,41.94,41.93794859921278,0,41.93794859921278,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+lora_clip_blur_r2,4319,40.90067145172493,40.9,40.90067145172493,0,40.90067145172493,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+lora_clip_brightness_0.6,4319,40.87288724241723,40.87,40.87288724241723,0,40.87288724241723,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+lora_clip_rotation_10deg,4319,40.2616346376476,40.26,40.2616346376476,0,40.2616346376476,PythonEvaluationTools/vqaEvaluation/vqaEval.py
+constant_unanswerable,4319,52.12317666126418,52.12,52.12317666126418,0,52.12317666126418,PythonEvaluationTools/vqaEvaluation/vqaEval.py
