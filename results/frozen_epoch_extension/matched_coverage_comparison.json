@@ -1,0 +1,36 @@
+{
+  "examples": 4319,
+  "answered_per_model": 3092,
+  "coverage_percent": 71.5906459828664,
+  "method": "Top confidence per model with image ID as deterministic tie breaker; rejected rows scored as unanswerable",
+  "original_frozen": {
+    "overall_vqa_percent": 39.82634869182681,
+    "answered_vqa_percent": 19.915912031047863,
+    "unanswerable_labeled_accepted": 487,
+    "boundary_score": 0.560042142868042,
+    "confidence_tie_at_boundary_crosses_cutoff": false
+  },
+  "epoch_6_frozen": {
+    "overall_vqa_percent": 42.66265339198888,
+    "answered_vqa_percent": 23.771021992238033,
+    "unanswerable_labeled_accepted": 484,
+    "boundary_score": 0.5337532758712769,
+    "confidence_tie_at_boundary_crosses_cutoff": false
+  },
+  "overall_change_pp": 2.8363047001620743,
+  "answered_change_pp": 3.85510996119017,
+  "overall_paired_bootstrap_95_percent_interval_pp": [
+    1.8777494790460758,
+    3.8064366751562857
+  ],
+  "answered_paired_bootstrap_95_percent_interval_pp": [
+    2.8486313245030135,
+    4.882465128864124
+  ],
+  "vocabulary_verification": {
+    "entries": 500,
+    "local_bytes": 6880,
+    "sha256": "4b1a859fae3e164ea331f4578b5ca3bb384b2fa5df1785f63d334c5df0c7c5e9",
+    "method": "Compared the entire 6,880-character serialized JSON text copied from Google Drive preview with the local reconstruction. Exact text and all 500 entries in order matched."
+  }
+}

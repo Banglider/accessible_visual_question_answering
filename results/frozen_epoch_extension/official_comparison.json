@@ -1,0 +1,56 @@
+{
+  "validation_examples": 4319,
+  "official_vqa_percent_original": 39.82634869182681,
+  "official_vqa_percent_epoch6": 40.0,
+  "official_vqa_change_percentage_points": 0.17365130817318825,
+  "paired_bootstrap_95_percent_interval_percentage_points": [
+    -0.7757003936096317,
+    1.1253183607316501
+  ],
+  "paired_bootstrap_resamples": 10000,
+  "original_frozen": {
+    "examples": 4319,
+    "vqa_accuracy": 0.3982634869182681,
+    "answerable_vqa": 0.262815269256987,
+    "unanswerable_vqa": 0.6851985559566787,
+    "answerability_AP": 0.9371936237070946,
+    "answerable_precision": 0.842496765847348,
+    "answerable_recall": 0.8878663940013634,
+    "answerable_f1": 0.8645867905741785,
+    "answerability_accuracy": 0.8110673767075712,
+    "fraction_answered": 0.7159064598286641,
+    "error_among_answered": 0.8008408796895213,
+    "TP_answerable": 2605,
+    "FP_answerable": 487,
+    "FN_answerable": 329,
+    "TN_answerable": 898,
+    "threshold": 0.56
+  },
+  "epoch_6_frozen": {
+    "examples": 4319,
+    "vqa_accuracy": 0.39999999999999997,
+    "answerable_vqa": 0.2904226312201772,
+    "unanswerable_vqa": 0.632129963898917,
+    "answerability_AP": 0.9402223623204216,
+    "answerable_precision": 0.8255528255528255,
+    "answerable_recall": 0.9161554192229039,
+    "answerable_f1": 0.868497576736672,
+    "answerability_accuracy": 0.8115304468626997,
+    "fraction_answered": 0.7538782125492012,
+    "error_among_answered": 0.7686117936117937,
+    "TP_answerable": 2688,
+    "FP_answerable": 568,
+    "FN_answerable": 246,
+    "TN_answerable": 817,
+    "threshold": 0.46
+  },
+  "evaluation_device": "mps",
+  "evaluation_precision": "float32",
+  "vocabulary_provenance": "Reconstructed from Notebook 14 and the official training annotations, then verified against the saved Drive file.",
+  "vocabulary_verification": {
+    "entries": 500,
+    "local_bytes": 6880,
+    "sha256": "4b1a859fae3e164ea331f4578b5ca3bb384b2fa5df1785f63d334c5df0c7c5e9",
+    "method": "Compared the entire 6,880-character serialized JSON text copied from Google Drive preview with the local reconstruction. Exact text and all 500 entries in order matched."
+  }
+}
